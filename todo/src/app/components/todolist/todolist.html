@@ -1,0 +1,48 @@
+<div class="page-wrapper">
+  <div class="todo-container">
+    <h2>📝 Todo List</h2>
+
+    <ul>
+      <li *ngFor="let item of list" class="todo-item">
+
+        <div *ngIf="editId !== item.id" class="view-mode">
+          <span class="content">
+            {{ item.content }}
+          </span>
+
+          <div class="actions">
+            <button class="edit-btn" (click)="startEdit(item)">Edit</button>
+            <button class="delete-btn" (click)="delete(item)">Delete</button>
+            <h1  *ngIf="isValidated === true">validé</h1>
+
+
+                <input type="checkbox"  name="horns" [(ngModel)]="isValidated"/>
+                <label >est ceu tu valides</label>
+
+          </div>
+
+        </div>
+
+        <div *ngIf="editId === item.id" class="edit-mode">
+          <input type="text" [(ngModel)]="editContent" />
+
+          <div class="actions">
+            <button class="save-btn" (click)="saveEdit(item)">Save</button>
+            <button class="cancel-btn" (click)="cancelEdit()">Cancel</button>
+          </div>
+        </div>
+
+      </li>
+    </ul>
+
+    <div class="add-section">
+      <input
+        type="text"
+        [(ngModel)]="tachContennt"
+        placeholder="Add new task..."
+      />
+      <button class="add-btn" (click)="add()">Add</button>
+    </div>
+  </div>
+  <button (click) = "logout()">LOGOUT</button>
+</div>

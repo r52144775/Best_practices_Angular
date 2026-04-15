@@ -1,0 +1,17 @@
+<div>
+  <h1>Authentification Account</h1>
+
+  <div>
+    <label> Email</label>
+     <input type="email" name="email" [(ngModel)]="mail">
+
+
+  </div>
+  <div>
+    <label> Password</label>
+    <input type ="password" name="password" [(ngModel)]="password">
+</div>
+
+<button (click)="Authenticate()"> Authenticate </button>
+<div  *ngIf = "messageError.length> 0">  Error : {{messageError}}</div>
+</div>
